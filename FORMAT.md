@@ -23,7 +23,12 @@ Send one JSON object per UDP packet to `127.0.0.1` port `29118`, from the same P
 | `backSpinRpm`, `sideSpinRpm` | -16000 to 16000, with back spin below 0 for topspin, which counts as topspin only when `launchDeg` is 10 or lower. Used for spin or axis when those are missing | No |
 | `carryYd` | 0 to 600. Shown only, never used for the flight | No |
 | `clubMph` | 0 to 180 | No |
-| `pathDeg`, `attackDeg`, `faceDeg`, `clubLoftDeg`, `clubLieDeg` | -90 to 90 | No |
+| `pathDeg` | -90 to 90, moving right of target is positive | No |
+| `attackDeg` | -90 to 90, hitting up is positive | No |
+| `faceDeg` | -90 to 90, to the target line, pointing right is positive | No |
+| `clubLoftDeg`, `clubLieDeg` | -90 to 90, at impact, as the monitor reports them | No |
+
+Right means right of the target for left-handed players too. Club values are shown to the player and never change the flight.
 
 ## Rules
 

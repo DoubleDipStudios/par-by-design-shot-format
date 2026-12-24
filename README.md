@@ -48,9 +48,12 @@ game.Dispose();
 | `BackSpinRpm`, `SideSpinRpm` | rpm, used when spin or axis is missing | No |
 | `CarryYd` | Yards, shown only | No |
 | `ClubMph` | mph | No |
-| `PathDeg`, `AttackDeg`, `FaceDeg`, `ClubLoftDeg`, `ClubLieDeg` | Degrees | No |
+| `PathDeg`, `FaceDeg` | Degrees to the target line, right is positive | No |
+| `AttackDeg` | Degrees, hitting up is positive | No |
+| `ClubLoftDeg`, `ClubLieDeg` | Degrees at impact | No |
 
 - Leave a value out if you don't know it. Don't send 0.
+- Club values are shown to the player. The ball flies on the ball values alone.
 - Only pass ready and ball states that the monitor really reports. Set them again after each shot.
 - `Listening` means something on the PC has the port open. The game doesn't confirm shots.
 
