@@ -1,0 +1,59 @@
+# Send shots to Par By Design
+
+Par By Design is a golf simulator for Windows. Any launch monitor app on the same PC can send it shots.
+
+- `ParByDesign.cs` is one C# file for .NET 6 or later. It needs no packages.
+- `FORMAT.md` describes the messages, for other languages.
+- `example` sends one test shot.
+
+Anyone may use the format, in free or paid apps. The files here are under the MIT license.
+
+## Example
+
+```csharp
+// When the user connects
+var game = new ParByDesign.GameLink("My monitor");
+game.ListeningChanged += on => ShowConnected(on);   // called on a background thread
+
+// When the monitor's state changes. Use null if it doesn't say.
+game.SetStatus(ready: true, ballSeen: null);
+
+// Once for each shot
+var shot = new ParByDesign.Shot
+{
+    SpeedMph     = ParByDesign.Reading.Measured(148.3),
+    LaunchDeg    = ParByDesign.Reading.Measured(12.1),
+    DirectionDeg = ParByDesign.Reading.Measured(-1.4),
+    SpinRpm      = ParByDesign.Reading.Estimated(2680),
+    AxisDeg      = -7.8                             // a plain number if you don't know which
+};
+if (!game.TrySendShot(shot, out int number, out string problem)) Log(problem);
+
+// Only if club data comes after the ball
+game.TrySendClub(number, new ParByDesign.ClubReadings { ClubMph = 101.2 });
+
+// When the user disconnects
+game.Dispose();
+```
+
+## Values
+
+| Value | Unit | Needed |
+| --- | --- | --- |
+| `SpeedMph` | mph | Yes |
+| `LaunchDeg` | Degrees up | Yes |
+| `DirectionDeg` | Degrees, right of target is positive | Yes |
+| `SpinRpm` | rpm | No |
+| `AxisDeg` | Degrees, positive curves right | No |
+| `BackSpinRpm`, `SideSpinRpm` | rpm, used when spin or axis is missing | No |
+| `CarryYd` | Yards, shown only | No |
+| `ClubMph` | mph | No |
+| `PathDeg`, `AttackDeg`, `FaceDeg`, `ClubLoftDeg`, `ClubLieDeg` | Degrees | No |
+
+- Leave a value out if you don't know it. Don't send 0.
+- Only pass ready and ball states that the monitor really reports. Set them again after each shot.
+- `Listening` means something on the PC has the port open. The game doesn't confirm shots.
+
+## Try it
+
+In the game, open **Settings → Launch monitor → Custom sender** and follow the steps to its test page. Then send a shot.
