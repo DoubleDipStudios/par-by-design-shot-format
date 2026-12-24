@@ -2,6 +2,8 @@
 
 Par By Design is a golf simulator for Windows. Any launch monitor app on the same PC can send it shots.
 
+**Not in the game yet.** The game's next update is the first one that reads this format. Anything marked "Coming soon" arrives in an update after that.
+
 - `ParByDesign.cs` is one C# file for .NET 6 or later. It needs no packages.
 - `FORMAT.md` describes the messages, for other languages.
 - `example` sends one test shot.
@@ -29,7 +31,7 @@ var shot = new ParByDesign.Shot
 };
 if (!game.TrySendShot(shot, out int number, out string problem)) Log(problem);
 
-// Only if club data comes after the ball
+// Only if club data comes after the ball. Coming soon: ignored for now.
 game.TrySendClub(number, new ParByDesign.ClubReadings { ClubMph = 101.2 });
 
 // When the user disconnects
@@ -55,7 +57,7 @@ game.Dispose();
 | `ImpactUpMm`, `ImpactToeMm` | Where the ball met the face, in mm from its center. Up and toward the toe are positive | Coming soon |
 | `ClosureDegPerSec` | How fast the face was closing, in degrees per second | Coming soon |
 
-- You can send the values marked "Coming soon" now. The game ignores them until a later version.
+- You can send the values marked "Coming soon" now. The game ignores them until then.
 - Leave a value out if you don't know it. Don't send 0.
 - Club values are shown to the player. The ball flies on the ball values alone.
 - Only pass ready and ball states that the monitor really reports. Set them again after each shot.
@@ -63,4 +65,4 @@ game.Dispose();
 
 ## Try it
 
-In the game, open **Settings → Launch monitor → Custom sender** and follow the steps to its test page. Then send a shot.
+Once the update is out, open **Settings → Launch monitor → Custom sender** in the game and follow the steps to its test page. Then send a shot.

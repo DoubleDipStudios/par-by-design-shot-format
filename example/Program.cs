@@ -1,4 +1,4 @@
-// Sends one test shot. In the game, open Settings, Launch monitor, Custom sender
+// Sends one test shot. Needs the game's next update. In the game, open Settings, Launch monitor, Custom sender
 // and follow the steps to its test page first.
 using System;
 using ParByDesign;

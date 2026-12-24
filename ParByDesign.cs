@@ -171,7 +171,10 @@ namespace ParByDesign
             return sent;
         }
 
-        /// <summary>Adds club readings that arrive after the ball. Send within 30 seconds of the shot.</summary>
+        /// <summary>
+        /// Adds club readings that arrive after the ball. Send within 30 seconds of the shot.
+        /// Coming soon: the game ignores these for now.
+        /// </summary>
         public bool TrySendClub(int number, ClubReadings club)
         {
             if (club == null) return false;

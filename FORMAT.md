@@ -1,5 +1,7 @@
 # Par By Design shot format, version 1
 
+**Not in the game yet.** The game's next update is the first one that reads this format. Anything marked "Coming soon" arrives in an update after that.
+
 Send one JSON object per UDP packet to `127.0.0.1` port `29118`, from the same PC, at most 1,024 bytes. In the game choose **Settings → Launch monitor → Custom sender**. The game doesn't reply.
 
 ## A shot
@@ -20,7 +22,7 @@ Send one JSON object per UDP packet to `127.0.0.1` port `29118`, from the same P
 | `launchDeg` | -10 to 70. Below 0 is played as 0 | Yes |
 | `directionDeg` | -40 to 40, right is positive | Yes |
 | `spinRpm`, `axisDeg` | 0 to 16000, and -90 to 90 with right positive | No |
-| `backSpinRpm`, `sideSpinRpm` | -16000 to 16000, with back spin below 0 for topspin, which counts as topspin only when `launchDeg` is 10 or lower. Used for spin or axis when those are missing | No |
+| `backSpinRpm`, `sideSpinRpm` | -16000 to 16000. Used for spin or axis when those are missing | No |
 | `carryYd` | 0 to 600. Shown only, never used for the flight | No |
 | `clubMph` | 0 to 180 | No |
 | `pathDeg` | -90 to 90, moving right of target is positive | No |
@@ -40,10 +42,13 @@ Right means right of the target for left-handed players too. Club values are sho
 - A bad optional value is dropped and the shot is kept. A bad or missing needed value loses the shot.
 - With no spin, the game estimates it from the club, with less on a topped shot launched under 4°. With no axis, the ball flies straight.
 - Shots are ignored when it isn't the player's turn, or while Settings is open anywhere but the launch monitor's connect and test pages.
-- You can send the fields marked "Coming soon" now. The game ignores them until a later version.
+- You can send the fields marked "Coming soon" now. The game ignores them until then.
+- Coming soon: back spin below 0 is topspin when `launchDeg` is 10 or lower and no axis is sent. Until then it is played as ordinary back spin.
 - Unknown fields are ignored. Any other version number is refused.
 
-## Club data that comes later
+## Club data that comes later (coming soon)
+
+The game ignores this message for now. Until then, send club values with the shot.
 
 ```json
 {"format":"parbydesign","version":1,"kind":"club","DeviceID":"My monitor","ShotNumber":12,
