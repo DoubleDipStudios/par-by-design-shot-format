@@ -2,7 +2,7 @@
 
 Par By Design is a golf simulator for Windows. Any launch monitor app on the same PC can send it shots.
 
-**Not in the game yet.** The game's next update is the first one that reads this format. Anything marked "Coming soon" arrives in an update after that.
+**Needs build 453 or later of the game.** Anything marked "Coming soon" arrives in a later update.
 
 - `ParByDesign.cs` is one C# file for .NET 6 or later. It needs no packages.
 - `FORMAT.md` describes the messages, for other languages.
@@ -65,4 +65,4 @@ game.Dispose();
 
 ## Try it
 
-Once the update is out, open **Settings → Launch monitor → Custom sender** in the game and follow the steps to its test page. Then send a shot.
+Open **Settings → Launch monitor → Custom sender** in the game and follow the steps to its test page. Then send a shot.

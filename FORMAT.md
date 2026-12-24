@@ -1,6 +1,6 @@
 # Par By Design shot format, version 1
 
-**Not in the game yet.** The game's next update is the first one that reads this format. Anything marked "Coming soon" arrives in an update after that.
+**Needs build 453 or later of the game.** Anything marked "Coming soon" arrives in a later update.
 
 Send one JSON object per UDP packet to `127.0.0.1` port `29118`, from the same PC, at most 1,024 bytes. In the game choose **Settings → Launch monitor → Custom sender**. The game doesn't reply.
 
