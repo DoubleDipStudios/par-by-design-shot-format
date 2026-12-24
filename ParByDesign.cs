@@ -43,6 +43,14 @@ namespace ParByDesign
         public Reading? FaceDeg { get; set; }
         public Reading? ClubLoftDeg { get; set; }
         public Reading? ClubLieDeg { get; set; }
+        /// <summary>Club speed at the moment of impact, if the monitor gives it apart from ClubMph.</summary>
+        public Reading? ImpactMph { get; set; }
+        /// <summary>Where the ball met the face, in mm from its center. Higher on the face is positive.</summary>
+        public Reading? ImpactUpMm { get; set; }
+        /// <summary>Where the ball met the face, in mm from its center. Toward the toe is positive.</summary>
+        public Reading? ImpactToeMm { get; set; }
+        /// <summary>How fast the face was turning at impact, in degrees per second. Closing is positive.</summary>
+        public Reading? ClosureDegPerSec { get; set; }
 
         internal virtual IEnumerable<(string Name, Reading? Value, double Min, double Max)> Fields()
         {
@@ -52,6 +60,10 @@ namespace ParByDesign
             yield return ("faceDeg", FaceDeg, -90, 90);
             yield return ("clubLoftDeg", ClubLoftDeg, -90, 90);
             yield return ("clubLieDeg", ClubLieDeg, -90, 90);
+            yield return ("impactMph", ImpactMph, 0, 180);
+            yield return ("impactUpMm", ImpactUpMm, -100, 100);
+            yield return ("impactToeMm", ImpactToeMm, -100, 100);
+            yield return ("closureDegPerSec", ClosureDegPerSec, -20000, 20000);
         }
     }
 
@@ -111,13 +123,13 @@ namespace ParByDesign
         private bool? ready, ballSeen;
         private bool listening, told, closed;
 
-        /// <param name="deviceName">The launch monitor's name, such as "My monitor". Cut to 48 characters.</param>
+        /// <param name="deviceName">The launch monitor's name, such as "My monitor". Cut to 32 characters.</param>
         public GameLink(string deviceName) : this(deviceName, Port) { }
 
         internal GameLink(string deviceName, int port)
         {
             device = (deviceName ?? "").Replace("\0", "").Trim();
-            if (device.Length > 48) device = device.Substring(0, char.IsHighSurrogate(device[47]) ? 47 : 48).Trim();
+            if (device.Length > 32) device = device.Substring(0, char.IsHighSurrogate(device[31]) ? 31 : 32).Trim();
             if (device.Length == 0) device = "Launch monitor";
             this.port = port;
             // The game ignores a shot number it has already had from this device.

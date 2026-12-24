@@ -27,6 +27,9 @@ Send one JSON object per UDP packet to `127.0.0.1` port `29118`, from the same P
 | `attackDeg` | -90 to 90, hitting up is positive | No |
 | `faceDeg` | -90 to 90, to the target line, pointing right is positive | No |
 | `clubLoftDeg`, `clubLieDeg` | -90 to 90, at impact, as the monitor reports them | No |
+| `impactMph` | 0 to 180, club speed at impact | Coming soon |
+| `impactUpMm`, `impactToeMm` | -100 to 100, from the center of the face. Up and toward the toe are positive | Coming soon |
+| `closureDegPerSec` | -20000 to 20000, a closing face is positive | Coming soon |
 
 Right means right of the target for left-handed players too. Club values are shown to the player and never change the flight.
 
@@ -37,6 +40,7 @@ Right means right of the target for left-handed players too. Club values are sho
 - A bad optional value is dropped and the shot is kept. A bad or missing needed value loses the shot.
 - With no spin, the game estimates it from the club, with less on a topped shot launched under 4°. With no axis, the ball flies straight.
 - Shots are ignored when it isn't the player's turn, or while Settings is open anywhere but the launch monitor's connect and test pages.
+- You can send the fields marked "Coming soon" now. The game ignores them until a later version.
 - Unknown fields are ignored. Any other version number is refused.
 
 ## Club data that comes later

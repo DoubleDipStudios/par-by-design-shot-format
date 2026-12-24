@@ -51,7 +51,11 @@ game.Dispose();
 | `PathDeg`, `FaceDeg` | Degrees to the target line, right is positive | No |
 | `AttackDeg` | Degrees, hitting up is positive | No |
 | `ClubLoftDeg`, `ClubLieDeg` | Degrees at impact | No |
+| `ImpactMph` | Club speed at impact, in mph | Coming soon |
+| `ImpactUpMm`, `ImpactToeMm` | Where the ball met the face, in mm from its center. Up and toward the toe are positive | Coming soon |
+| `ClosureDegPerSec` | How fast the face was closing, in degrees per second | Coming soon |
 
+- You can send the values marked "Coming soon" now. The game ignores them until a later version.
 - Leave a value out if you don't know it. Don't send 0.
 - Club values are shown to the player. The ball flies on the ball values alone.
 - Only pass ready and ball states that the monitor really reports. Set them again after each shot.
