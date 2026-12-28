@@ -20,7 +20,7 @@ Send one JSON object per UDP packet to `127.0.0.1` port `29118`, from the same P
 | `ShotNumber` | Whole number from 0. New for each shot, the same for a resend | Yes |
 | `speedMph` | 10 to 230, or from 0.5 with the putter selected | Yes |
 | `launchDeg` | -10 to 70. Below 0 is played as 0 | Yes |
-| `directionDeg` | -40 to 40, right is positive | Yes |
+| `directionDeg` | -70 to 70, right is positive. Before build 457, -40 to 40 | Yes |
 | `spinRpm`, `axisDeg` | 0 to 16000, and -90 to 90 with right positive | No |
 | `backSpinRpm`, `sideSpinRpm` | -16000 to 16000. Used for spin or axis when those are missing | No |
 | `carryYd` | 0 to 600. Shown only, never used for the flight | No |

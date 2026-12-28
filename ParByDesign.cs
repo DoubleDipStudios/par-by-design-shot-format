@@ -90,7 +90,7 @@ namespace ParByDesign
         {
             yield return ("speedMph", SpeedMph, .5, 230);
             yield return ("launchDeg", LaunchDeg, -10, 70);
-            yield return ("directionDeg", DirectionDeg, -40, 40);
+            yield return ("directionDeg", DirectionDeg, -70, 70);
             yield return ("spinRpm", SpinRpm, 0, 16000);
             yield return ("axisDeg", AxisDeg, -90, 90);
             yield return ("backSpinRpm", BackSpinRpm, -16000, 16000);
@@ -157,7 +157,7 @@ namespace ParByDesign
             problem = "";
             if (shot == null) { problem = "No shot."; return false; }
             problem = Check(shot.SpeedMph, "Ball speed", .5, 230) ?? Check(shot.LaunchDeg, "Launch angle", -10, 70)
-                ?? Check(shot.DirectionDeg, "Direction", -40, 40) ?? "";
+                ?? Check(shot.DirectionDeg, "Direction", -70, 70) ?? "";
             if (problem.Length > 0) return false;
             bool sent;
             lock (gate)
